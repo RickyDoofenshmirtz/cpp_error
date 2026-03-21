@@ -17,7 +17,5 @@ elseif(CMAKE_BUILD_TYPE STREQUAL "Release")
     message(STATUS "C++ Release flags: ${CMAKE_CXX_FLAGS_RELEASE}")
 endif()
 
-file(GLOB_RECURSE HEAD_FILES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/*)
-
-add_library(lib_error ${HEAD_FILES})
-target_include_directories(lib_error PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+add_subdirectory(error)
+target_include_directories(lib_error INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
